@@ -1,7 +1,7 @@
 Say you want to generate 12 images and you hit the generate button on the master instance:
 1. If there is no workers.json file, it will benchmark every machine(worker) and save that information to workers.json
 2. Assume we have 3 workers, with each worker measured to run at ~20ipm. Images will be split equally among them.
-3. The master instance (the UI you are looking at) will begin generating its portion of the images(4) like it would if you had set the batch_size slider to 4 normally
+3. The master instance will begin generating its portion of the images(4) like it would if you had set the batch_size slider to 4 normally
 4. Once the 4 images are done and the image viewer appears, the extension will start adding all of the images received from the remote machines to the gallery.
 5. Profit?
 
