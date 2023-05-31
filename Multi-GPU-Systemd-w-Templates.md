@@ -33,7 +33,7 @@ Create a new systemd service template with the following command.
 
 `sudo systemctl edit --full --force stabled-worker@.service`
 
-Place the following code inside and customize the path as needed to your webui folder.
+Place the following code inside and customize the username and path as needed to your webui folder.
 ```ini
 [Unit]
 Description=WebUI Service GPU %i
