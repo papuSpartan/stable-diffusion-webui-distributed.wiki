@@ -21,11 +21,11 @@ fi
 ### `webui-user-worker.sh`
 Add the following lines after `clone_dir`
 ```bash
-offset=$CUDA_DEVICE
+offset=$CUDA_VISIBILE_DEVICES
 
 port=$((offset + 7860))
 ```
-and add these lines to the end of the `COMMANDLINE_ARGS` `--port $port --device-id $offset`
+and add these lines to the end of the `COMMANDLINE_ARGS` `--port $port`
 
 ## Create systemd template service
 Now we can create a systemd template service that will form the basis of our worker instances. By including the @ in the service name denotes to systemd that this is a template service that will take information after the @ and replace variables in the service instance
@@ -44,7 +44,7 @@ Type=simple
 User=<your username>
 Restart=always
 RestartSec=1
-Environment="CUDA_DEVICE=%i"
+Environment="CUDA_VISIBILE_DEVICES=%i"
 ExecStart=/usr/bin/env bash /opt/stabled/webui-worker.sh 
 StandardOutput=append:/var/log/sdwebui-%i.log
 StandardError=append:/var/log/sdwebui-%i.log
